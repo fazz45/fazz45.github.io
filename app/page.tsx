@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ContactHeadline } from "./contact-scene/contact-headline";
 
 type Project = {
   id: string;
@@ -939,10 +940,9 @@ export default function Home() {
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="contact-grid" aria-hidden="true" />
         <div className="contact-content">
           <p className="section-index">05 / Contact</p>
-          <h2>Have a hard robotics problem?</h2>
+          <ContactHeadline />
           <p>
             I’m always interested in ambitious work across perception,
             autonomy, medical robotics, and intelligent physical systems.

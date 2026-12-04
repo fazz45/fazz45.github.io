@@ -1303,33 +1303,18 @@ button {
 .contact-section {
   position: relative;
   overflow: hidden;
-  min-height: 82vh;
+  min-height: max(82vh, 100vh - var(--header-height) - 72px);
   display: flex;
   align-items: center;
   padding: clamp(110px, 12vw, 190px) clamp(22px, 7.2vw, 122px);
   color: var(--white);
-  background:
-    radial-gradient(circle at 78% 56%, rgba(169, 77, 99, 0.32), transparent 19%),
-    radial-gradient(circle at 78% 56%, transparent 0 22%, rgba(113, 185, 230, 0.15) 22.2%, transparent 22.6%),
-    var(--ink);
+  background: var(--ink);
   scroll-margin-top: var(--header-height);
-}
-
-.contact-grid {
-  position: absolute;
-  inset: 0 0 0 48%;
-  opacity: 0.12;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: radial-gradient(circle at center, black, transparent 70%);
 }
 
 .contact-content {
   position: relative;
   z-index: 2;
-  max-width: 960px;
 }
 
 .contact-content .section-index {
@@ -1337,12 +1322,114 @@ button {
 }
 
 .contact-content h2 {
-  max-width: 900px;
-  font-size: clamp(52px, 7vw, 105px);
+  width: fit-content;
+  font-size: clamp(52px, 7 * var(--page-vw, 1vw), 105px);
+}
+
+.contact-phone-break {
+  display: none;
+}
+
+.contact-headline-end {
+  white-space: nowrap;
+}
+
+.contact-question {
+  position: relative;
+  display: inline-block;
+  width: 0.4em;
+}
+
+.contact-question-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.contact-question svg {
+  position: absolute;
+  bottom: 0;
+  left: 0.42em;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.arm-dot {
+  fill: var(--coral-bright);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.arm-joint,
+.arm-gripper {
+  fill: none;
+  stroke: currentColor;
+}
+
+.arm-gripper {
+  stroke-width: 6;
+}
+
+.tissue-stage {
+  --tissue-radius: 0px;
+  position: absolute;
+  z-index: -1;
+  width: calc(var(--tissue-radius) * 2);
+  height: calc(var(--tissue-radius) * 1.82);
+  visibility: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tissue-stage[data-ready] {
+  visibility: visible;
+}
+
+.tissue-stage:active {
+  cursor: grabbing;
+}
+
+.tissue-stage canvas {
+  position: absolute;
+  top: calc(var(--tissue-radius) * -0.5);
+  left: calc(var(--tissue-radius) * -0.45);
+  width: calc(var(--tissue-radius) * 2.9);
+  height: calc(var(--tissue-radius) * 2.5);
+  pointer-events: none;
+}
+
+.tissue-stage p {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  color: rgba(237, 241, 243, 0.74);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.tissue-hint-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .tissue-hint-mouse {
+    display: none;
+  }
+
+  .tissue-hint-touch {
+    display: inline;
+  }
 }
 
 .contact-content > p:not(.section-index) {
-  max-width: 590px;
+  max-width: min(590px, 44vw);
   margin: 34px 0 0;
   color: rgba(237, 241, 243, 0.74);
   font-size: var(--text-support);
@@ -1824,6 +1911,20 @@ footer a:hover {
   .modal-visual {
     min-height: 330px;
   }
+
+  .contact-content {
+    width: 100%;
+  }
+
+  .contact-content > p:not(.section-index) {
+    max-width: 590px;
+  }
+
+  .tissue-stage {
+    --tissue-radius: max(149px, 20vw);
+    position: relative;
+    margin-top: calc(var(--tissue-radius) * -0.16);
+  }
 }
 
 @media (max-width: 580px) {
@@ -2011,7 +2112,19 @@ footer a:hover {
   }
 
   .contact-content h2 {
-    font-size: clamp(48px, 14vw, 68px);
+    font-size: clamp(48px, 14 * var(--page-vw, 1vw), 68px);
+  }
+
+  .contact-phone-break {
+    display: inline;
+  }
+
+  .contact-question svg {
+    left: 0.64em;
+  }
+
+  .tissue-stage {
+    --tissue-radius: min(40vw, 190px);
   }
 
   .contact-email {

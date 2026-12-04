@@ -88,6 +88,12 @@ test("server-renders the finished portfolio", async () => {
   assert.match(html, /Bash/);
   assert.match(html, /colcon/);
   assert.match(html, /fazhara1@jh\.edu/);
+
+  const contact = html.slice(html.indexOf('id="contact"'), html.indexOf("<footer"));
+  const contactText = contact.replace(/<svg.*?<\/svg>|<[^>]+>/gs, "").replace(/\s+/g, " ");
+  assert.match(contactText, /Have a hard robotics problem\?/);
+  assert.match(contactText, /Live soft-tissue simulation/);
+  assert.match(contact, /class="arm-link"/);
   assert.doesNotMatch(
     html,
     /codex-preview|Your site is taking shape|react-loading-skeleton|href="#research"|case study/i,
